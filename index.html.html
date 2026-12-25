@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>HM Fragrance</title>
+    <meta name="claude:search"
+        content="HM Fragrance perfume collection featuring Hawas Ice, Impression, Oud and Bleu de Chanel; 30ml scents, mood finder, cart and WhatsApp ordering.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #faf6f0;
+            --ink: #1f1620;
+            --mute: #6f6270;
+            --gold: #a8782f;
+            --line: #eadfd2;
+            --dark: #22141f;
+            --wa: #1fa855
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 300 16px/1.6 Outfit, system-ui, sans-serif;
+            padding-bottom: 90px
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: 'Playfair Display', Georgia, serif;
+            line-height: 1.15
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: auto;
+            padding: 0 20px
+        }
+
+        .strip {
+            background: var(--dark);
+            color: #f3dcae;
+            text-align: center;
+            font-size: .85rem;
+            padding: 8px 12px
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: rgba(250, 246, 240, .94);
+            border-bottom: 1px solid var(--line)
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 62px
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            white-space: nowrap
+        }
+
+        nav a {
+            color: var(--ink);
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: .95rem;
+            white-space: nowrap
+        }
+
+        @media(max-width:480px) {
+            .logo {
+                font-size: 1.15rem
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: .85rem
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            font: 600 .95rem Outfit, sans-serif;
+            background: var(--dark);
+            color: #fff;
+            border: 1px solid var(--dark);
+            padding: 12px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center
+        }
+
+        .btn.line {
+            background: none;
+            color: var(--dark)
+        }
+
+        .btn.wa {
+            background: var(--wa);
+            border-color: var(--wa)
+        }
+
+        .hero {
+            background: radial-gradient(circle at 80% 30%, #6b3a55, #22141f 65%);
+            color: #fff;
+            border-radius: 28px;
+            margin-top: 20px;
+            padding: 48px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: center
+        }
+
+        .hero>div {
+            flex: 1 1 300px
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 7vw, 4.2rem)
+        }
+
+        h1 em {
+            color: #f0cd8a
+        }
+
+        .hero p {
+            margin: 16px 0 26px;
+            color: #e6d9e2;
+            max-width: 420px
+        }
+
+        .hero .btn {
+            background: #f0cd8a;
+            border-color: #f0cd8a;
+            color: var(--dark)
+        }
+
+        .art {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end
+        }
+
+        .art svg {
+            width: 42%;
+            height: auto
+        }
+
+        .art svg+svg {
+            margin-left: -8%;
+            width: 50%
+        }
+
+        section {
+            padding-top: 64px
+        }
+
+        h2 {
+            font-size: 2.1rem;
+            text-align: center
+        }
+
+        .sub {
+            color: var(--mute);
+            text-align: center;
+            margin: 6px 0 28px
+        }
+
+        .chips {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 24px
+        }
+
+        .chips button {
+            font: 400 .9rem Outfit, sans-serif;
+            background: #fff;
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            padding: 9px 18px;
+            cursor: pointer
+        }
+
+        .chips button[aria-pressed=true] {
+            background: var(--dark);
+            color: #fff;
+            border-color: var(--dark)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 20px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform .2s, box-shadow .2s
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px #3a1f2f1f
+        }
+
+        .card.hit {
+            border: 2px solid var(--gold);
+            box-shadow: 0 14px 30px #a8782f40
+        }
+
+        .pic {
+            padding: 26px 0 12px;
+            display: flex;
+            justify-content: center
+        }
+
+        .info {
+            padding: 18px 20px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1
+        }
+
+        .info p {
+            color: var(--mute);
+            font-size: .9rem
+        }
+
+        .price {
+            font-weight: 600;
+            font-size: 1.2rem
+        }
+
+        .price small {
+            font-weight: 300;
+            color: var(--mute);
+            font-size: .85rem
+        }
+
+        .qty {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px
+        }
+
+        .qty button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--dark);
+            background: none;
+            color: var(--ink);
+            font-size: 1.3rem;
+            cursor: pointer
+        }
+
+        .why {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            text-align: center
+        }
+
+        .why div {
+            border-top: 2px solid var(--gold);
+            padding-top: 16px
+        }
+
+        .why p {
+            color: var(--mute)
+        }
+
+        .box {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 26px;
+            max-width: 540px;
+            margin: auto;
+            display: grid;
+            gap: 12px
+        }
+
+        input,
+        textarea {
+            font: inherit;
+            color: var(--ink);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px;
+            width: 100%
+        }
+
+        .bad {
+            border-color: #c0392b
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .total {
+            font-weight: 600;
+            border-top: 1px solid var(--line);
+            padding-top: 10px
+        }
+
+        #msg {
+            color: #c0392b;
+            font-size: .9rem
+        }
+
+        .bar {
+            position: fixed;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            max-width: 520px;
+            margin: auto;
+            background: var(--dark);
+            color: #fff;
+            border-radius: 50px;
+            padding: 10px 10px 10px 22px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 6
+        }
+
+        .bar.on {
+            display: flex
+        }
+
+        footer {
+            text-align: center;
+            color: var(--mute);
+            padding: 48px 20px 20px
+        }
+
+        footer a {
+            color: var(--gold)
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="strip">30ml bottles · Order on WhatsApp</div>
+    <header>
+        <nav class="wrap"><span class="logo">HM Fragrance</span><span><a href="#shop">Shop</a><a href="#why">Why
+                    us</a><a href="#order">Order</a></span></nav>
+    </header>
+    <main class="wrap">
+        <div class="hero">
+            <div>
+                <h1>Luxury feel, <em>friendly price</em></h1>
+                <p>Love expensive perfumes but not the price tag? HM Fragrance brings you premium-style fragrances that
+                    fit your budget.</p>
+                <a class="btn" href="#shop">Shop the collection</a>
+            </div>
+            <div class="art" id="art"></div>
+        </div>
+
+        <section id="shop">
+            <h2>Our Collection</h2>
+            <p class="sub">Press + to choose your perfume. Pick a mood to find your match.</p>
+            <div class="chips" id="moods"></div>
+            <div class="grid" id="products"></div>
+        </section>
+
+        <section id="why">
+            <h2>Why HM?</h2>
+            <p class="sub">Smell rich without spending big</p>
+            <div class="why">
+                <div>
+                    <h3>Budget friendly</h3>
+                    <p>Premium-style scents at everyday prices.</p>
+                </div>
+                <div>
+                    <h3>Mood matching</h3>
+                    <p>Fresh, romantic, bold or classic. Pick what feels like you.</p>
+                </div>
+                <div>
+                    <h3>Easy ordering</h3>
+                    <p>Choose, fill in your address and send on WhatsApp.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="order">
+            <h2>Your Order</h2>
+            <p class="sub">Your message opens in WhatsApp. Just press send.</p>
+            <div class="box">
+                <div id="cart"></div>
+                <input id="name" placeholder="Your name" aria-label="Your name" autocomplete="name">
+                <input id="phone" type="tel" placeholder="Your phone number" aria-label="Your phone number"
+                    autocomplete="tel">
+                <textarea id="addr" rows="3" placeholder="Full delivery address with city"
+                    aria-label="Delivery address"></textarea>
+                <div id="msg" aria-live="polite"></div>
+                <a class="btn wa" id="send" target="_blank" rel="noopener">Order on WhatsApp</a>
+                <button type="button" class="btn line" id="copy">Copy order (if WhatsApp does not open)</button>
+            </div>
+        </section>
+    </main>
+    <footer><span class="logo">HM Fragrance</span><br>WhatsApp: <a href="https://wa.me/923341115307" target="_blank"
+            rel="noopener">0334 1115307</a><br>© 2026 HM Fragrance<br><small>HM perfumes are our own products. Brand
+            names are used only to describe scent style. We are not affiliated with Chanel or Rasasi.</small></footer>
+    <div class="bar" id="bar"><span id="barText"></span><a class="btn wa" href="#order">Checkout</a></div>
+
+    <script>
+        const WHATSAPP = "923341115307";
+        const P = [["Hawas Ice", "Citrus, sea breeze, white musk", 2299, "#4f8fa8", "Fresh day"], ["Impression", "Rose, jasmine, soft musk", 2299, "#b0486a", "Romantic evening"], ["Oud", "Oud, leather, spice", 2299, "#5b3a6e", "Bold night"], ["Bleu de Chanel", "Citrus, cedar, amber", 2299, "#1f4a80", "Everyday classic"]];
+        const Q = P.map(() => 0);
+        const $ = i => document.getElementById(i), rs = n => "Rs. " + n.toLocaleString("en-PK");
+        function bottle(c, i) {
+            const body = ['<rect x="20" y="48" width="80" height="100" rx="16"/>', '<circle cx="60" cy="100" r="48"/>', '<path d="M38 48H82L104 148H16Z"/>', '<rect x="28" y="48" width="64" height="100" rx="32"/>'][i];
+            return `<svg width="130" height="168" viewBox="0 0 120 155" aria-hidden="true"><rect x="42" y="6" width="36" height="28" rx="5" fill="#c9973f"/><rect x="50" y="34" width="20" height="20" fill="#8b6a3a"/><g fill="${c}" stroke="#c9973f" stroke-width="2">${body}</g><path d="M34 72V122" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/><rect x="42" y="90" width="36" height="24" rx="3" fill="#faf6f0"/><text x="60" y="106" text-anchor="middle" font-size="12" letter-spacing="2" fill="#1f1620">HM</text></svg>`;
+        }
+        $("art").innerHTML = bottle(P[1][3], 1) + bottle(P[2][3], 2);
+        P.forEach((p, i) => {
+            $("products").insertAdjacentHTML("beforeend", `<article class="card" id="c${i}"><div class="pic" style="background:${p[3]}22">${bottle(p[3], i)}</div><div class="info"><h3>${p[0]}</h3><p>${p[1]}</p>${({0: "Hawas Ice", 3: "Bleu de Chanel"})[i] ? `<p><em>Inspired by ${({0: "Hawas Ice", 3: "Bleu de Chanel"})[i]}</em></p>` : ""}<div class="price">${rs(p[2])} <small>/ 30ml</small></div><div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Remove one ${p[0]}">−</button><b id="q${i}">0</b><button type="button" data-i="${i}" data-d="1" aria-label="Add one ${p[0]}">+</button></div></div></article>`);
+            $("moods").insertAdjacentHTML("beforeend", `<button type="button" data-m="${i}" aria-pressed="false">${p[4]}</button>`);
+        });
+        const total = () => P.reduce((s, p, i) => s + p[2] * Q[i], 0);
+        function message() {
+            const items = P.map((p, i) => Q[i] ? `• ${p[0]} (30ml) x ${Q[i]} = ${rs(p[2] * Q[i])}` : "").filter(Boolean).join("\n");
+            return `Assalam o Alaikum HM Fragrance! Bhai, maine yeh perfume order kiya hai:\n${items}\nTotal: ${rs(total())} + delivery charges\n\nName: ${$("name").value.trim()}\nPhone: ${$("phone").value.trim()}\nAddress: ${$("addr").value.trim()}`;
+        }
+        function update() {
+            Q.forEach((q, i) => $("q" + i).textContent = q);
+            const n = Q.reduce((a, b) => a + b, 0);
+            $("cart").innerHTML = n ? P.map((p, i) => Q[i] ? `<div class="row"><span>${p[0]} × ${Q[i]}</span><span>${rs(p[2] * Q[i])}</span></div>` : "").join("") + `<div class="row total"><span>Total</span><span>${rs(total())}</span></div><small>Delivery charges extra</small>` : '<p class="sub" style="margin:0">No perfume selected yet. <a href="#shop">Choose one</a></p>';
+            $("barText").textContent = `${n} item${n > 1 ? "s" : ""} · ${rs(total())}`;
+            $("bar").classList.toggle("on", n > 0);
+            $("send").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`;
+            $("msg").textContent = "";
+        }
+        function valid() {
+            if (!total()) {$("msg").textContent = "Please select a perfume first."; return false}
+            let ok = true;
+            ["name", "phone", "addr"].forEach(id => {const e = !$(id).value.trim(); $(id).classList.toggle("bad", e); if (e) ok = false});
+            if (!ok) $("msg").textContent = "Please fill in your name, phone and address.";
+            return ok;
+        }
+        document.addEventListener("click", e => {
+            const t = e.target.closest("[data-d],[data-m]"); if (!t) return;
+            if (t.dataset.d) {const i = +t.dataset.i; Q[i] = Math.max(0, Q[i] + +t.dataset.d); update()}
+            else {const m = +t.dataset.m; P.forEach((_, i) => $("c" + i).classList.toggle("hit", i === m)); document.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b === t)); $("c" + m).scrollIntoView({block: "center"})}
+        });
+        ["name", "phone", "addr"].forEach(id => $(id).addEventListener("input", () => {$(id).classList.remove("bad"); update()}));
+        $("send").addEventListener("click", e => {if (!valid()) e.preventDefault()});
+        $("copy").addEventListener("click", () => {if (valid()) navigator.clipboard.writeText(message()).then(() => $("copy").textContent = "Copied. Send it to 0334 1115307", () => $("msg").textContent = "Copy did not work. Please message 0334 1115307.")});
+        // hide the floating bar while the order form is on screen
+        new IntersectionObserver(([x]) => $("bar").style.visibility = x.isIntersecting ? "hidden" : "visible").observe($("order"));
+        update();
+    </script>
+</body>
+
+</html>
